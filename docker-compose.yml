@@ -1,0 +1,43 @@
+version: '3.8'
+
+services:
+  speechtotext-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: speechtotext-api
+    ports:
+      - "3020:3020"
+    environment:
+      - API_TOKEN=${API_TOKEN}
+      - PORT=3020
+      - HOST=0.0.0.0
+      - MODEL_SIZE=${MODEL_SIZE:-medium}
+      - DEVICE=${DEVICE:-cpu}
+      - COMPUTE_TYPE=${COMPUTE_TYPE:-int8}
+      - LOG_LEVEL=${LOG_LEVEL:-INFO}
+      - AUDIO_TEMP_DIR=/tmp/audio
+      - MAX_FILE_SIZE=${MAX_FILE_SIZE:-104857600}
+    volumes:
+      - ./config:/app/config:ro
+      - ./logs:/app/logs
+      - audio-temp:/tmp/audio
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import requests; requests.get('http://localhost:3020/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    # Uncomment for GPU support
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: 1
+    #           capabilities: [gpu]
+
+volumes:
+  audio-temp:
+    driver: local

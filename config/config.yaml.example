@@ -1,0 +1,18 @@
+# API Configuration
+api_token: "your-secret-token-here"
+port: 3020
+host: "0.0.0.0"
+app_name: "SpeechToText API"
+app_version: "1.0.0"
+
+# Whisper Model Configuration
+model_size: "medium"  # Options: tiny, base, small, medium, large, large-v2, large-v3
+device: "cpu"  # Options: cpu, cuda
+compute_type: "int8"  # Options: int8, int8_float16, float16, float32
+
+# File Upload Settings
+max_file_size: 104857600  # 100MB
+audio_temp_dir: "/tmp/audio"
+
+# Logging
+log_level: "INFO"  # Options: DEBUG, INFO, WARNING, ERROR, CRITICAL
